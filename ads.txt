@@ -1,0 +1,3 @@
+# Google AdSense placeholder.
+# After approval, replace this comment with the exact publisher line supplied by AdSense, e.g.:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
