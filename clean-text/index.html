@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>去 AI 味 · 文字净化与套话提醒</title>
+  <meta name="description" content="修复 PDF 断行、清除 Markdown 乱格式，并用本地规则标出常见套话与重复句式。无需上传，结果供人工精简参考。">
+  <link rel="canonical" href="https://xqtalento.com/clean-text/">
+  <meta property="og:type" content="website"><meta property="og:title" content="去 AI 味 · 文字净化与套话提醒"><meta property="og:description" content="本地整理 PDF 断行和 Markdown 格式，提醒常见套话与重复句式。"><meta property="og:url" content="https://xqtalento.com/clean-text/"><meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#f5f5f7"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <!-- Google AdSense：通过审核后在此处粘贴官方验证代码。 -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何修复 PDF 复制后的错误断行？","acceptedAnswer":{"@type":"Answer","text":"勾选修复 PDF 错误断行，工具会合并未以常见句末标点结束的相邻行，同时保留空行分隔的段落。"}},{"@type":"Question","name":"套话提醒是在判断文字是不是 AI 写的吗？","acceptedAnswer":{"@type":"Answer","text":"不是。页面只标出预设词语、连接词和重复句式，供人工精简参考，不是官方检测判定。"}},{"@type":"Question","name":"文字净化会上传我粘贴的内容吗？","acceptedAnswer":{"@type":"Answer","text":"不会。清理和套话提醒都在当前浏览器本地运行，原文不会上传。"}},{"@type":"Question","name":"能保留 Markdown 格式吗？","acceptedAnswer":{"@type":"Answer","text":"可以关闭去除 Markdown 符号选项；各项转换开关可单独调整，结果会实时更新。"}}]}</script>
+</head>
+<body>
+  <header class="site-header wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">●</span>用好手头有的</a><a class="quiet-link" href="/privacy/">隐私说明</a></header>
+  <main class="wrap page-main"><a class="back-link" href="/">← 全部工具</a><section class="page-intro"><p class="eyebrow">CLEAN TEXT, LOCALLY</p><h1>去 AI 味</h1><p class="hero-copy">标出常见套话，顺手洗掉乱格式。</p></section>
+    <section class="tool-panel"><div class="panel-heading"><h2>净化你的文字</h2><span class="privacy-pill">仅在浏览器运行</span></div>
+      <div class="split-grid"><div class="column"><label class="field-label" for="raw-text">原始文字</label><textarea id="raw-text" placeholder="把需要整理的文字粘贴到这里……"></textarea><div class="stats"><span id="before-count">净化前：0 字</span><button class="btn btn-quiet" id="clear-text" type="button">清空</button></div></div><div class="column"><label class="field-label" for="cleaned-text">净化结果（实时预览）</label><textarea id="cleaned-text" readonly placeholder="净化结果会显示在这里"></textarea><div class="stats"><span id="after-count">净化后：0 字</span><button class="btn btn-quiet" id="copy-text" type="button">复制结果</button></div></div></div>
+      <div class="options" aria-label="净化规则"><label class="option"><input id="fix-lines" type="checkbox" checked>修复 PDF 错误断行</label><label class="option"><input id="trim-lines" type="checkbox" checked>清除多余空行与首尾空格</label><label class="option"><input id="strip-markdown" type="checkbox" checked>去除常见 Markdown 符号</label><label class="option"><input id="normalize-punctuation" type="checkbox">统一中文标点与中英文间空格</label></div>
+      <p class="soft-note">原文和净化结果都只在当前页面中处理。转换规则可分别开关，复制前请检查格式与标点是否符合你的用途。</p>
+      <section class="style-check" aria-labelledby="style-title"><div class="panel-heading"><h2 id="style-title">套话提醒</h2><span class="muted" id="style-count">等待输入</span></div><p class="field-help">仅基于本地规则参考，非官方检测判定，原文不上传。</p><div class="highlighted-text" id="style-highlights">粘贴文字后显示套话与重复句式提醒。</div><p class="style-suggestion" id="style-suggestion">可以删去重复连接词，优先用具体事实和动作表达。</p></section>
+    </section>
+    <section class="explain"><h2>适用场景与本地运行说明</h2><p>从 PDF 复制的段落常被拆成多行，净化器可以尝试合并句子中的断行。</p><p>网页或 AI 答案中的多余空白和 Markdown 标记也可按需整理。</p><p>各项规则只在浏览器内运行，输入文字不会发送到服务器。</p><p>净化是文本启发式处理，表格、代码和诗歌等内容建议逐段核对。</p></section>
+    <section class="faq-section"><h2>常见问题</h2><div class="faq-list">
+      <details><summary>PDF 换行会怎样被合并？</summary><div class="faq-answer"><div class="faq-answer-inner">工具会尝试将未以常见中英文句末标点结束的相邻行拼起来，空行和列表行会作为段落边界处理。复杂版面可能需要人工复核。</div></div></details>
+      <details><summary>可以只清理空行而保留 Markdown 吗？</summary><div class="faq-answer"><div class="faq-answer-inner">可以。每项规则都是独立开关，取消“去除常见 Markdown 符号”后会保留标记。</div></div></details>
+      <details><summary>中英文间距和中文标点如何处理？</summary><div class="faq-answer"><div class="faq-answer-inner">可选规则会规范常见英文逗号、句号、问号和感叹号，并在中文与拉丁字母或数字之间补一个空格。</div></div></details>
+    </div></section>
+  </main>
+  <footer class="site-footer wrap"><span>文字只在当前页面处理。</span><a href="/">首页</a><span>© <span data-year></span> 用好手头有的</span></footer><div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="/site.js" defer></script><script src="/clean-text/clean-text.js" defer></script>
+</body></html>

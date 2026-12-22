@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私打码 · 发给 AI 前遮住敏感信息</title>
+  <meta name="description" content="在浏览器本地识别并替换手机号、身份证号、邮箱、银行卡、IP、网址和自定义关键词；用内存映射一键还原 AI 回复。">
+  <link rel="canonical" href="https://xqtalento.com/redact/">
+  <meta property="og:type" content="website"><meta property="og:title" content="隐私打码"><meta property="og:description" content="发给 AI 前遮住敏感信息，回复后在当前页面内还原。文字不会上传。"><meta property="og:url" content="https://xqtalento.com/redact/"><meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#f5f5f7"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <!-- Google AdSense：通过审核后在此处粘贴官方验证代码。 -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"隐私脱敏后的文字会上传吗？","acceptedAnswer":{"@type":"Answer","text":"不会。识别和替换只在当前浏览器页面内执行，文字不会发送到服务器。"}},{"@type":"Question","name":"怎样还原 AI 回复里的占位符？","acceptedAnswer":{"@type":"Answer","text":"脱敏后映射只保存在当前页面内存。把 AI 回复粘贴到还原区并点击一键还原即可。"}},{"@type":"Question","name":"关闭页面后还能还原吗？","acceptedAnswer":{"@type":"Answer","text":"不能。为避免长期保存敏感信息，关闭或刷新页面后映射会消失。"}}]}</script>
+</head>
+<body>
+  <header class="site-header wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">●</span>用好手头有的</a><a class="quiet-link" href="/privacy/">隐私说明</a></header>
+  <main class="wrap page-main"><a class="back-link" href="/">← 全部工具</a>
+    <section class="page-intro"><p class="eyebrow">PRIVATE BY DEFAULT</p><h1>隐私打码</h1><p class="hero-copy">发给 AI 前，一键遮住敏感信息；收到回复后可用当前页面映射还原。</p></section>
+    <section class="tool-panel" aria-label="隐私脱敏工具">
+      <div class="panel-heading"><h2>脱敏与还原</h2><span class="privacy-pill">仅在本机内存处理</span></div>
+      <label class="field-label" for="source-text">要发送给 AI 的文字</label>
+      <textarea id="source-text" placeholder="粘贴需要脱敏的文字，或把 .txt / .md / .csv / .json 文件拖到这里……" spellcheck="false" aria-describedby="import-status"></textarea>
+      <div class="button-row"><button class="btn btn-secondary" id="import-file-button" type="button">导入文件</button><input id="import-file" type="file" accept=".txt,.md,.csv,.json" hidden><button class="btn btn-secondary" id="example-button" type="button">载入示例</button><button class="btn" id="redact-button" type="button">开始脱敏</button><button class="btn btn-quiet" id="clear-button" type="button">清空</button><span class="muted" id="import-status">支持 .txt / .md / .csv / .json；文件只在浏览器读取</span></div>
+      <div style="margin-top:17px"><label class="field-label" for="custom-terms">自定义关键词（选填）</label><input id="custom-terms" type="text" placeholder="例如：陈晓明，星河科技，杭州市某某路 18 号"><p class="field-help">用逗号或换行分隔；关键词只会在本次点击脱敏时使用。中文姓名、公司名、地址等建议手动填入此处。</p></div>
+      <div style="margin-top:19px"><label class="field-label" for="redacted-text">脱敏结果</label><textarea id="redacted-text" readonly placeholder="脱敏后的文字会显示在这里"></textarea><div class="button-row"><button class="btn btn-secondary" id="copy-redacted" type="button">复制脱敏结果</button><button class="btn btn-secondary" id="download-redacted" type="button" disabled>下载脱敏文件</button><span class="muted" id="map-count">映射：0 项</span></div></div>
+      <div class="split-grid" style="margin-top:22px"><div class="column"><label class="field-label" for="restore-input">AI 回复（粘贴到这里）</label><textarea id="restore-input" placeholder="把 AI 的回复粘贴到这里"></textarea><div class="button-row"><button class="btn" id="restore-button" type="button">一键还原</button><button class="btn btn-quiet" id="clear-map" type="button">清空映射</button></div></div><div class="column"><label class="field-label" for="restore-output">还原结果</label><textarea id="restore-output" readonly placeholder="还原后的回复会显示在这里"></textarea></div></div>
+      <p class="soft-note">脱敏映射仅留在当前页面内存中，不写入服务器或永久存储。刷新或关闭页面后映射会清除；请在复制给 AI 前检查结果。CSV / JSON 按文本替换，下载后请复核字段结构。</p>
+    </section>
+    <section class="explain"><h2>适用场景与本地运行说明</h2><p>把邮件、客服对话或工作资料发给 AI 前，可先隐藏姓名、联系方式、账号等内容。</p><p>本工具在浏览器内用规则匹配常见格式，并为发现的内容生成占位符。</p><p>AI 回复中的占位符可以用本页仍在内存中的映射还原。</p><p>规则匹配可能漏掉或误识别内容，请在外发前人工检查。</p></section>
+    <section class="faq-section"><h2>常见问题</h2><div class="faq-list">
+      <details><summary>会识别哪些常见敏感信息？</summary><div class="faq-answer"><div class="faq-answer-inner">包括中国大陆手机号和常见国际格式手机号、身份证号、邮箱、银行卡号、IPv4 地址、网址及自定义关键词。格式不规范或被拆开的内容可能无法识别。</div></div></details>
+      <details><summary>如何把 AI 的回复一键还原？</summary><div class="faq-answer"><div class="faq-answer-inner">在映射仍保留的当前页面中，把回复粘贴到“AI 回复”文本框并点“一键还原”。页面按脱敏时建立的占位符映射替换回来。</div></div></details>
+      <details><summary>映射会在关闭页面后保留吗？</summary><div class="faq-answer"><div class="faq-answer-inner">不会。映射只存在于当前页面内存。关闭或刷新页面后请重新脱敏，旧回复也无法用已清除的映射还原。</div></div></details>
+    </div></section>
+  </main>
+  <footer class="site-footer wrap"><span>你的内容留在本地。</span><a href="/">首页</a><span>© <span data-year></span> 用好手头有的</span></footer><div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="/site.js" defer></script><script src="/redact/redact.js" defer></script>
+</body></html>

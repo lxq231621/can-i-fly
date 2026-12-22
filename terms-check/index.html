@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>合同排雷 · 本地标出常见条款风险</title>
+  <meta name="description" content="粘贴租房合同、兼职协议或会员条款，在浏览器本地标出常见费用、权责、限制和争议风险，并生成脱敏提问。">
+  <link rel="canonical" href="https://xqtalento.com/terms-check/">
+  <meta property="og:type" content="website"><meta property="og:title" content="合同排雷 · 本地扫一遍常见坑点"><meta property="og:description" content="浏览器本地扫描常见条款风险，敏感信息可脱敏后再向 AI 提问。"><meta property="og:url" content="https://xqtalento.com/terms-check/"><meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#f5f5f7"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <!-- Google AdSense 验证代码预留：通过审核后粘贴官方代码。 -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"合同排雷会上传合同吗？","acceptedAnswer":{"@type":"Answer","text":"不会。扫描和脱敏都在当前浏览器页面本地完成，输入内容不会发送到服务器。"}},{"@type":"Question","name":"扫描结果代表合同一定违法或无效吗？","acceptedAnswer":{"@type":"Answer","text":"不代表。工具只按有限的本地关键词提示常见风险，不能判断条款效力或替代律师意见。"}},{"@type":"Question","name":"如何把合同内容安全地交给 AI 分析？","acceptedAnswer":{"@type":"Answer","text":"可以先使用生成脱敏提问功能，核对脱敏后的条款和风险摘要，再自行复制到你选择的服务。"}}]}</script>
+</head>
+<body>
+  <header class="site-header wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">●</span>用好手头有的</a><a class="quiet-link" href="/privacy/">隐私说明</a></header>
+  <main class="wrap page-main"><a class="back-link" href="/">← 全部工具</a><section class="page-intro"><p class="eyebrow">READ BEFORE YOU SIGN</p><h1>合同排雷</h1><p class="hero-copy">本地扫一遍，标出常见坑点。</p></section>
+    <section class="tool-panel"><div class="panel-heading"><h2>粘贴合同或条款</h2><span class="privacy-pill">仅在本机内存处理</span></div><label class="field-label" for="terms-input">租房合同、兼职协议、会员或软件条款</label><textarea id="terms-input" placeholder="粘贴你想检查的合同内容……" spellcheck="false"></textarea><div class="button-row"><button class="btn btn-secondary" id="terms-example" type="button">载入虚构示例</button><button class="btn btn-quiet" id="terms-clear" type="button">清空</button><span class="muted" id="terms-count">等待输入</span></div>
+      <div class="risk-results" id="risk-results" aria-live="polite"><p class="empty-note">输入文字后会按本地关键词规则显示提醒。</p></div>
+      <div class="button-row"><button class="btn" id="build-question" type="button">生成脱敏提问</button><button class="btn btn-secondary" id="copy-question" type="button">复制提问</button></div><label class="field-label" for="question-output" style="margin-top:15px">脱敏提问预览</label><textarea id="question-output" readonly placeholder="扫描后可生成带风险摘要的提问词"></textarea>
+      <p class="soft-note legal-note"><strong>仅供参考，不构成法律意见；重要合同请咨询专业律师。</strong> 本地关键词提醒不判断条款效力，签署前请阅读原文并核实上下文。</p>
+    </section>
+    <section class="explain"><h2>适用场景与本地运行说明</h2><p>可以用它快速浏览租房、兼职、会员和软件服务条款中的常见关键词。</p><p>命中提醒按类别展示，并附一条大白话说明，方便你定位原文。</p><p>生成提问前会在本页内存中替换常见手机号、邮箱和身份证号。</p><p>合同全文和扫描结果都不会上传；提醒仅是有限规则参考。</p></section>
+    <section class="faq-section"><h2>常见问题</h2><div class="faq-list"><details><summary>工具会自动判断条款是否合法吗？</summary><div class="faq-answer"><div class="faq-answer-inner">不会。它只提示预设关键词，不理解全部上下文，也不构成法律意见。重要事项请咨询专业律师。</div></div></details><details><summary>如何生成脱敏后的提问？</summary><div class="faq-answer"><div class="faq-answer-inner">点击“生成脱敏提问”，工具会替换常见手机号、邮箱、身份证号，并附上命中词摘要。发送前请检查预览是否仍含个人信息。</div></div></details><details><summary>粘贴的合同会被保存吗？</summary><div class="faq-answer"><div class="faq-answer-inner">页面不把合同写入永久存储。扫描内容只在当前页面内存中处理，关闭页面后会清除。</div></div></details></div></section>
+  </main>
+  <footer class="site-footer wrap"><span>先看清，再决定。</span><a href="/">首页</a><span>© <span data-year></span> 用好手头有的</span></footer><div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="/site.js" defer></script><script src="/terms-check/terms-check.js" defer></script>
+</body></html>

@@ -1,34 +1,23 @@
-# Can I Fly
+# 用好手头有的
 
-简体中文静态版机场行李规则速查，可直接作为 Cloudflare Pages 静态站点发布。
+以原生 HTML、CSS 与 JavaScript 构建的静态工具站。首页提供电子衣橱、电子冰箱、隐私打码、去 AI 味和合同排雷五个入口。
 
-## 文件
+## 页面
 
-- `index.html`：主页面、SEO 元信息、说明、FAQ 和 FAQPage JSON-LD
-- `styles.css`、`app.js`：响应式样式和航线/物品规则交互，无第三方运行时依赖
-- `favicon.svg`：站点图标
-- `robots.txt`、`sitemap.xml`、`ads.txt`：搜索引擎及广告预留文件
+- `/`：衣橱与冰箱为主的 2 + 3 工具首页
+- `/wardrobe/`：本机衣橱、手动穿搭推荐与主动天气查询
+- `/fridge/`：食材日期、待买清单和家常菜建议
+- `/redact/`：本机文字脱敏与当前页面内存映射还原
+- `/clean-text/`：PDF 断行与格式净化、套话和重复句式本地提醒
+- `/terms-check/`：本地关键词风险提示与脱敏提问
+- `/privacy/`：本地数据、天气请求和隐私说明
 
-## 域名与上线
+## 本地运行
 
-- Canonical、Open Graph、robots.txt 与 sitemap.xml 已使用 `https://xqtalento.com/`。
-- 取得 AdSense 审核后，按后台给出的准确发布商行更新 `ads.txt`；不要直接使用示例行。
-- 规则内容是旅行前的初步参考，不是航空公司危险品运输审批。地区、机场或航司规则变更时，及时复核来源并更新页面日期。
+在仓库根目录执行 `python -m http.server 8000`，再打开 `http://localhost:8000/`。本地 IndexedDB 需要浏览器支持；复制和天气网络请求可在 localhost 或 HTTPS 下使用。
 
-## 本地预览
+## 数据与部署
 
-直接打开 `index.html` 即可预览；也可在本目录用任意静态 HTTP 服务启动。构建输出目录就是本项目根目录。
+文字工具只在当前页面内存处理。衣橱与冰箱记录及压缩图片写入浏览器 IndexedDB，可在工具页导出 JSON 备份。衣橱天气仅在用户主动点击后向 Open-Meteo 请求城市坐标或天气数据。
 
-## Cloudflare Pages
-
-将本目录推送到 GitHub 后，在 Cloudflare Pages 选择该仓库，Framework preset 选 `None`，Build command 留空，Build output directory 设为仓库根目录（`.`）。绑定 `xqtalento.com` 时为根域名启用 HTTPS。
-
-## 规则来源
-
-- 台湾：交通部法规检索页面
-- 日本：国土交通省旅客行李危险物品指引及 2026-04-24 充电宝规则
-- 美国：TSA What Can I Bring 与 FAA PackSafe
-- 欧盟：European Commission Aviation Security - Information for Air Travellers
-- 英国：GOV.UK Hand luggage restrictions
-
-页面核对日期标为 2026-12-17。具体机场、航空公司、转机地和现场检查可能追加更严要求；变更规则时请同步更新日期和来源。
+Cloudflare Pages 可直接把仓库根目录作为输出目录，构建命令留空。`robots.txt` 和 `sitemap.xml` 已配置为 `https://xqtalento.com`；`ads.txt` 留有 AdSense 发布者信息占位注释。

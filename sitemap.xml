@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://xqtalento.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://xqtalento.com/</loc></url>
+  <url><loc>https://xqtalento.com/wardrobe/</loc></url>
+  <url><loc>https://xqtalento.com/fridge/</loc></url>
+  <url><loc>https://xqtalento.com/redact/</loc></url>
+  <url><loc>https://xqtalento.com/clean-text/</loc></url>
+  <url><loc>https://xqtalento.com/terms-check/</loc></url>
+  <url><loc>https://xqtalento.com/privacy/</loc></url>
 </urlset>

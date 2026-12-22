@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://xqtalento.com/sitemap.xml
